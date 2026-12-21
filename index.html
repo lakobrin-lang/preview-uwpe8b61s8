@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amelie 2027 · анимация лендинга (desktop)</title>
+<meta name="claude:search" content="Анимированный интерактивный макет промо-лендинга десертов Amelie для десктопа. Плашка первого экрана уезжает вверх, блоки появляются при прокрутке, фрукты вылетают и парят, кнопки и подарки реагируют на наведение, карусель товаров листается, вопросы раскрываются. Есть кнопки «Заново» и «Демо-прокрутка» для записи видео. Персиково-бирюзовая гамма.">
+<link rel="artifact-thumbnail" href="img/thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
+<style>
+  html,body{margin:0;padding:0;background:#F2C193;overflow-x:hidden}
+  #wrap{position:relative;width:100%;overflow:hidden}
+  #stage{position:absolute;left:0;top:0;width:1920px;transform-origin:0 0;font-family:Montserrat,Arial,sans-serif}
+  .sec{position:absolute;left:0;width:1920px;overflow:hidden}
+  .sec>.bg{position:absolute;left:0;top:0;width:1920px;display:block;pointer-events:none}
+  .el{position:absolute;will-change:transform,opacity;pointer-events:none}
+  .el .px{width:100%;height:100%;will-change:transform}
+  .el img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+
+  /* ---------- появление ---------- */
+  .el,.rv{transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
+  .a-up,.rv{opacity:0;transform:translateY(60px)}
+  .a-left{opacity:0;transform:translateX(-90px)}
+  .a-right{opacity:0;transform:translateX(90px)}
+  .a-drop,.a-menu,.a-dropbtn{opacity:0;transform:translateY(-70px)}
+  .a-pop{opacity:0;transform:scale(.6);transition-timing-function:ease,cubic-bezier(.34,1.56,.64,1)}
+  .a-grow{opacity:0;transform:scaleY(0);transform-origin:50% 0}
+  .a-gift{opacity:0;transform:translateY(90px) scale(.85);transition-timing-function:ease,cubic-bezier(.34,1.45,.64,1)}
+  .a-prize{opacity:0;transform:scale(.7) rotate(-6deg);transition-duration:1s,1.4s;transition-timing-function:ease,cubic-bezier(.34,1.35,.64,1)}
+  .a-shade{opacity:0;transition-duration:1.5s,0s;transition-timing-function:ease-in}
+  .a-rise{opacity:0;transform:translateY(140px);transition-duration:1s,1.4s}
+  .a-float{opacity:0;transform:scale(.4) rotate(-25deg);transition-timing-function:ease,cubic-bezier(.34,1.56,.64,1)}
+  .a-burst{opacity:0;transform:translate(var(--bx),var(--by)) scale(.15) rotate(-60deg);transition-duration:.5s,1.5s;transition-timing-function:ease,cubic-bezier(.16,1,.3,1)}
+  .a-twinkle{opacity:0;transform:scale(0)}
+  .a-glow{opacity:0;transform:scale(.6);transition-duration:1.6s,1.8s}
+  .a-pattern{opacity:0;transform:scale(1.08) rotate(-3deg);transition-duration:1.6s,2s}
+  .a-btn{opacity:0;transform:translateY(40px)}
+  .el.in,.rv.in{opacity:1;transform:none}
+
+  /* ---------- постоянное движение ---------- */
+  .in.a-float img,.in.a-burst img{animation:bob var(--t,5s) ease-in-out infinite alternate;animation-delay:calc(var(--d,0ms) + 1.2s)}
+  .in.a-gift img{animation:bobS 3.2s ease-in-out infinite alternate;animation-delay:var(--ph,0s)}
+  .in.a-prize img{animation:bobS 4s ease-in-out infinite alternate;animation-delay:1.4s}
+  .in.a-twinkle img{animation:twinkle 2.4s ease-in-out infinite;animation-delay:var(--ph,0s)}
+  .in.a-glow img{animation:glow 4.5s ease-in-out infinite alternate}
+  .in.a-pattern img{animation:sway 14s ease-in-out infinite alternate}
+  @keyframes bob{0%,100%{transform:none}50%{transform:translateY(-12px) rotate(var(--r,4deg))}}
+  @keyframes bobS{0%,100%{transform:none}50%{transform:translateY(-8px)}}
+  @keyframes twinkle{0%,100%{transform:scale(.55) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+  @keyframes glow{from{transform:scale(.92);opacity:.7}to{transform:scale(1.08);opacity:1}}
+  @keyframes sway{from{transform:rotate(-1.5deg) scale(1)}to{transform:rotate(1.5deg) scale(1.03)}}
+
+  /* ---------- плашка первого экрана ---------- */
+  #plate{transform:translateY(447px);transition:none}
+  #plate::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:1300px;background:#EEB282 url(img/el/plate_fill.jpg) 0 100%/1920px 1000px repeat-y}
+  #plate.go{transform:none;transition:transform .75s cubic-bezier(.7,0,.2,1) .25s}
+
+  /* ---------- наведение: кнопки ---------- */
+  .hv{pointer-events:auto;cursor:pointer}
+  .hv .px{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .hv img{transition:filter .3s ease}
+  .btn:hover .px{transform:translateY(-5px)}
+  .btn:hover img{filter:drop-shadow(0 10px 10px rgba(80,38,20,.28))}
+  .btn:active .px{transform:translateY(-1px)}
+  .gift:hover .px{transform:scale(1.08)}
+  .gift:hover img{filter:drop-shadow(0 22px 18px rgba(101,54,36,.32))}
+
+  /* ---------- карусель ---------- */
+  #car{position:absolute;left:250px;top:381px;width:1438px;height:520px;overflow:hidden}
+  #track{position:absolute;left:8px;top:12px;display:flex;gap:28px;will-change:transform}
+  .card{position:relative;flex:none;width:330px;height:456px;box-sizing:border-box;border:3px solid #fff;border-radius:28px;background:rgba(63,163,176,0);box-shadow:0 4px 10px rgba(101,54,36,.10);cursor:pointer;transition:background-color .35s ease,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+  .card img{position:absolute;left:17px;top:16px;width:290px;height:301px;border-radius:8px}
+  .card b{position:absolute;left:24px;top:365px;width:282px;font:800 22px/28px Montserrat,Arial,sans-serif;color:#653624;transition:color .35s}
+  .card i{position:absolute;left:24px;top:409px;font:500 18px/22px Montserrat,Arial,sans-serif;font-style:normal;color:#653624;transition:color .35s}
+  .card:hover{background:#3fa3b0;transform:translateY(-6px);box-shadow:0 16px 24px rgba(31,90,98,.28)}
+  .card:hover b,.card:hover i{color:#fff}
+  .arr{position:absolute;width:72px;height:72px;box-sizing:border-box;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 28px/1 Montserrat,Arial,sans-serif;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s}
+  .arr:hover{transform:translateY(-4px);box-shadow:0 10px 16px rgba(80,38,20,.25);background:rgba(255,255,255,.18)}
+
+  /* ---------- победители ---------- */
+  .tab{position:absolute;height:55px;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s}
+  .tab img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s}
+  .tab .on{opacity:0}.tab.act .on{opacity:1}.tab.act .off{opacity:0}
+  .tab:hover{transform:translateY(-4px);filter:drop-shadow(0 10px 10px rgba(30,70,80,.3))}
+  #rows{position:absolute;left:158px;top:595px;width:1560px;height:380px;overflow-y:auto;scrollbar-width:none}
+  #rows::-webkit-scrollbar{display:none}
+  #rows img{display:block;width:1560px}
+  #track6{position:absolute;left:1742px;top:595px;width:12px;height:380px;border-radius:6px;background:#f7cfa8}
+  #thumb6{position:absolute;left:0;top:0;width:12px;height:120px;border-radius:6px;background:#653624;cursor:grab}
+
+  /* ---------- вопросы и ответы ---------- */
+  #faq{position:absolute;left:160px;top:268px;width:1600px}
+  .row{position:relative;padding:44px 62px;border-bottom:2px solid #653624;border-radius:12px;color:#653624;cursor:pointer;transition:background-color .35s ease,color .35s ease,border-color .35s,opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:0s,0s,0s,var(--d,0ms),var(--d,0ms)}
+  .row .qh{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}
+  .row .qt{font:700 40px/46px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:-1px;max-width:1392px}
+  .row .ic{flex:none;width:84px;height:84px;box-sizing:border-box;border:3px solid currentColor;border-radius:50%;display:grid;place-items:center;font:800 36px/1 Montserrat,Arial,sans-serif;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+  .row .an{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+  .row .an>div{overflow:hidden}
+  .row .an p{margin:24px 0 0;width:1200px;font:700 24px/36px Montserrat,Arial,sans-serif;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .4s}
+  .row:hover{background:#3fa3b0;color:#fff;border-bottom-color:transparent}
+  .row:hover .ic{transform:rotate(45deg)}
+  .row:hover .an{grid-template-rows:1fr}
+  .row:hover .an p{opacity:1;transform:none;transition-delay:.1s}
+
+  /* ---------- панель управления ---------- */
+  #ui{position:fixed;right:20px;bottom:20px;z-index:10;display:flex;gap:8px;font:600 14px/1 Montserrat,Arial,sans-serif}
+  #ui button{border:0;border-radius:999px;padding:12px 18px;background:#5B2C1E;color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);font:inherit}
+  #ui button:hover{background:#7a3d2a}
+  body.clean #ui{display:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .el,.rv,.row{transition:none!important;opacity:1!important;transform:none!important}
+    .el img{animation:none!important}
+    #plate{transform:none!important}
+  }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"></div></div>
+<div id="ui">
+  <button id="replay" title="Проиграть появление заново">↺ Заново</button>
+  <button id="demo" title="Автопрокрутка для записи видео (клавиша D)">▶ Демо-прокрутка</button>
+</div>
+<script>
+{
+// Макет «Амели 2027 · Desktop · Премиум» (Figma 282:1832), 1920×9767. Секции: [верх, высота]
+const SECTIONS=[[0,1080],[1080,976],[2056,1080],[3136,1080],[4216,1080],[5296,1159],[6455,1080],[7535,1606],[9141,626]];
+const PAGE_H=9767;
+// ключ, анимация, x, y, w, h (по странице), порядок слоя в Figma
+const ELS=`282:1835,plate,0,0,1920,633,3
+282:1838,drop,120,41,176,46,6
+282:1840,menu,438,58,128,14,8
+282:1841,menu,615,58,56,16,9
+282:1842,menu,720,58,121,16,10
+282:1843,menu,889,58,158,16,11
+282:1844,menu,1096,57,104,15,12
+282:1845,menu,1249,58,155,16,13
+282:1846,dropbtn,1547,32,214,64,14
+282:1879,left,420,160,208,36,47
+282:1882,pop,590,169,648,230,50
+282:1888,right,1018,365,408,34,56
+282:1889,up,763,446,394,44,57
+282:1896,up,544,1286,835,130,64
+282:1898,up,160,1484,457,304,66
+282:1899,grow,672,1484,4,304,73
+282:1900,up,731,1484,458,304,74
+282:1901,grow,1244,1484,4,304,81
+282:1902,up,1303,1484,457,304,82
+282:1906,up,663,2201,597,120,92
+282:1914,gift,118,2677,390,373,100
+282:1918,gift,1379,2699,326,347,104
+282:1919,gift,926,2680,390,373,105
+282:1920,up,160,2584,311,102,106
+282:1921,up,160,2442,318,109,107
+282:1923,up,552,2452,269,88,109
+282:1924,up,973,2452,269,88,110
+282:1925,up,1394,2452,269,88,111
+282:1926,up,547,2584,310,102,112
+282:1927,up,968,2584,310,102,113
+282:1928,up,1389,2584,310,102,114
+282:1929,grow,494,2445,4,594,115
+282:1930,grow,914,2445,4,594,116
+282:1931,grow,1335,2445,4,594,117
+282:1932,float,344,2944,180,187,118
+282:1933,float,713,2934,234,216,119
+282:1934,float,1159,2937,215,223,120
+282:1935,float,1560,2949,203,183,121
+282:1936,float,1560,3012,118,119,122
+282:1937,gift,565,2677,269,385,123
+282:2284,glow,847,3217,873,873,470
+282:2292,left,240,3757,440,95,478
+282:2296,left,243,3356,423,45,482
+282:2297,left,244,3527,600,185,483
+282:2298,prize,767,3238,1081,944,484
+282:2299,twinkle,1622,3303,65,65,485
+282:2302,twinkle,707,3772,83,82,488
+282:2305,twinkle,688,3852,40,40,491
+282:2311,burst,1762,4686,144,144,529
+282:2313,burst,258,4456,105,105,513
+282:2314,pattern,0,4216,1920,1080,497
+282:2330,burst,-135,4207,446,445,514
+282:2331,burst,1417,4258,226,234,515
+282:2332,burst,1681,4250,397,338,516
+282:2333,burst,1510,4432,145,145,517
+282:2334,burst,1860,4606,63,63,518
+282:2335,burst,276,4342,171,185,519
+282:2336,pop,831,4349,258,92,520
+282:2342,up,539,4465,838,193,526
+282:2343,burst,233,4285,87,75,527
+282:2345,burst,88,4796,144,153,532
+shadow4,shade,0,5006,1920,220,548
+282:2362,rise,174,4602,1617,614,549
+282:2363,burst,46,4613,203,172,530
+282:2370,up,361,5443,1198,210,556
+282:2371,btn,725,6208,461,82,557
+282:2458,float,1576,5332,292,281,680
+282:2459,float,1754,5529,147,144,681
+282:2460,float,76,6217,180,178,682
+282:2461,float,-1,6093,138,119,683
+282:2464,up,720,6599,480,56,686
+282:2469,btn,1487,6779,275,81,691
+282:2571,up,592,7679,736,47,797
+282:2582,float,1783,7595,181,186,833
+282:2583,float,-34,8130,205,183,834
+282:2584,float,1783,8742,194,162,835
+282:2587,up,153,9227,198,71,838
+282:2596,up,159,9331,604,210,847
+282:2598,btn,1542,9238,218,69,849
+282:2599,btn,1542,9316,218,68,850
+282:2600,btn,1542,9393,218,69,851
+282:2601,btn,1542,9471,218,69,852
+282:2602,up,817,9237,302,46,853
+282:2603,btn,815,9302,77,77,854
+282:2606,btn,907,9302,78,77,857
+282:2609,btn,1000,9302,77,77,860
+282:2612,btn,1092,9302,78,77,863
+282:2620,up,1197,9208,318,332,871
+282:2631,btn,822,9448,347,78,882`;
+// клик по пунктам меню — переход к блоку
+const LINKS={'282:1840':1,'282:1841':2,'282:1842':4,'282:1843':5,'282:1844':6,'282:1845':7,'282:1846':1};
+const FAQ=[
+ ['Как участвовать в акции?','Зарегистрируйся в мобильном приложении «Дикси: Клуб Друзей и Доставка», в разделе «Купоны» активируй купон по акции «Амели» и соверши покупку не менее одного товара AMELIE с Картой Клуба.'],
+ ['Как определяются победители и как узнать о выигрыше?','Ответ появится, когда заказчик пришлёт текст.'],
+ ['Какие товары участвуют в акции?','Ответ появится, когда заказчик пришлёт текст.'],
+ ['Сколько раз можно участвовать в розыгрыше?','Ответ появится, когда заказчик пришлёт текст.'],
+ ['Как получить приз?','Ответ появится, когда заказчик пришлёт текст.'],
+ ['Куда обращаться с вопросами по акции?','Ответ появится, когда заказчик пришлёт текст.']
+];
+const CARDS=['card_2441','card_2442','card_2452','card_2453','card_2454'];
+
+const stage=document.getElementById('stage'),wrap=document.getElementById('wrap');
+const secEls=SECTIONS.map(([top,h],i)=>{
+  const s=document.createElement('section');s.className='sec';s.style.top=top+'px';s.style.height=h+'px';
+  const bg=new Image();bg.className='bg';bg.src=`img/bg${i}.jpg`;bg.alt='';s.appendChild(bg);
+  stage.appendChild(s);return s;
+});
+const secOf=y=>SECTIONS.findIndex(([t,h])=>y>=t&&y<t+h);
+const rank=SECTIONS.map(()=>0);
+const els=[];let fi=0;
+const rows=ELS.trim().split('\n').map(l=>{const p=l.split(',');return{k:p[0],a:p[1],x:+p[2],y:+p[3],w:+p[4],h:+p[5],o:+p[6]};}).sort((a,b)=>a.o-b.o);
+rows.forEach(r=>{
+  const si=secOf(r.y+r.h/2),top=r.y-SECTIONS[si][0];
+  const el=document.createElement('div');el.className='el a-'+r.a;
+  el.style.cssText=`left:${r.x}px;top:${top}px;width:${r.w}px;height:${r.h}px`;
+  let d=rank[si]++*80; if(si===0&&r.a!=='plate'){d=d*0.55+720;el.style.transitionDuration='.55s,.7s';} if(r.a==='float'||r.a==='burst')d=200+(fi%6)*110; d=Math.min(d,1600);
+  // еженедельные призы: колонка за колонкой — название, описание, подарок и вкусность вместе
+  if(si===2&&top>350&&r.a!=='grow'){const cx=r.x+r.w/2,col=cx<494?0:cx<914?1:cx<1335?2:3;
+    const role=r.a==='gift'?260:r.a==='float'?380:(top>500?120:0);d=200+col*380+role;}
+  el.style.setProperty('--d',d+'ms');
+  if(r.a==='float'||r.a==='burst'){fi++;el.style.setProperty('--t',(4+(fi%5)*0.7)+'s');el.style.setProperty('--r',((fi%2?1:-1)*(3+fi%4))+'deg');el.dataset.speed=((fi%3)+1)*0.06*(fi%2?1:-1);}
+  if(r.a==='burst'){el.style.setProperty('--bx',(960-(r.x+r.w/2))+'px');el.style.setProperty('--by',(SECTIONS[si][1]/2-(top+r.h/2))+'px');}
+  if(r.a==='gift'||r.a==='twinkle')el.style.setProperty('--ph',(-(fi++%4)*0.7)+'s');
+  if(r.a==='gift')el.classList.add('hv','gift');
+  if(['menu','dropbtn','btn'].includes(r.a))el.classList.add('hv','btn');
+  if(r.a==='plate')el.id='plate';
+  if(r.k in LINKS)el.addEventListener('click',()=>goTo(LINKS[r.k]));
+  const px=document.createElement('div');px.className='px';
+  const img=new Image();img.src=r.a==='shade'?'img/el/shadow4.jpg':`img/el/${r.k.replace(':','_')}.png`;img.alt='';img.draggable=false;
+  px.appendChild(img);el.appendChild(px);secEls[si].appendChild(el);els.push(el);
+});
+
+// ---- карусель товаров (блок 05) ----
+const s5=secEls[5];
+const car=document.createElement('div');car.id='car';car.className='rv';car.style.setProperty('--d','200ms');
+const track=document.createElement('div');track.id='track';car.appendChild(track);
+CARDS.forEach(k=>{const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<img src="img/el/${k}.png" alt=""><b>Вафли Amelie с какао</b><i>120 г</i>`;track.appendChild(c);});
+s5.appendChild(car);
+const arrows=[['←',154],['→',1712]].map(([t,x],i)=>{const a=document.createElement('div');a.className='arr rv';a.textContent=t;
+  a.style.cssText=`left:${x}px;top:602px;--d:${350+i*100}ms`;s5.appendChild(a);return a;});
+const STEP=358;let busy=false;
+function slide(dir){
+  if(busy)return;busy=true;
+  if(dir>0){track.style.transition='transform .55s cubic-bezier(.4,0,.2,1)';track.style.transform=`translateX(${-STEP}px)`;
+    track.addEventListener('transitionend',function f(){track.removeEventListener('transitionend',f);track.style.transition='none';track.appendChild(track.firstElementChild);track.style.transform='none';busy=false;});}
+  else{track.style.transition='none';track.insertBefore(track.lastElementChild,track.firstElementChild);track.style.transform=`translateX(${-STEP}px)`;
+    track.offsetWidth;track.style.transition='transform .55s cubic-bezier(.4,0,.2,1)';track.style.transform='none';
+    track.addEventListener('transitionend',function f(){track.removeEventListener('transitionend',f);busy=false;});}
+}
+arrows.forEach((a,i)=>{const dir=i?1:-1;let t=null;
+  a.addEventListener('mouseenter',()=>{slide(dir);t=setInterval(()=>slide(dir),1150);});
+  a.addEventListener('mouseleave',()=>{clearInterval(t);t=null;});
+  a.addEventListener('click',()=>slide(dir));});
+
+// ---- победители (блок 06): вкладки и прокрутка таблицы ----
+const s6=secEls[6];
+const TABS=[[158,389],[563,388],[967,389],[1372,389]];
+const tabs=TABS.map(([x,w],i)=>{const t=document.createElement('div');t.className='tab rv'+(i?'':' act');
+  t.style.cssText=`left:${x}px;top:493px;width:${w}px;--d:${300+i*80}ms`;
+  t.innerHTML='<img class="off" src="img/el/tab_off.png" alt=""><img class="on" src="img/el/tab_on.png" alt="">';
+  t.addEventListener('click',()=>tabs.forEach(o=>o.classList.toggle('act',o===t)));s6.appendChild(t);return t;});
+const rowsBox=document.createElement('div');rowsBox.id='rows';rowsBox.className='rv';rowsBox.style.setProperty('--d','500ms');
+rowsBox.innerHTML='<img src="img/el/rows.png" alt="">';s6.appendChild(rowsBox);
+const tr6=document.createElement('div');tr6.id='track6';tr6.className='rv';tr6.style.setProperty('--d','600ms');
+const th6=document.createElement('div');th6.id='thumb6';tr6.appendChild(th6);s6.appendChild(tr6);
+const syncThumb=()=>{const m=rowsBox.scrollHeight-rowsBox.clientHeight;th6.style.top=(m>0?rowsBox.scrollTop/m*(380-120):0)+'px';};
+rowsBox.addEventListener('scroll',syncThumb);
+th6.addEventListener('pointerdown',e=>{e.preventDefault();th6.setPointerCapture(e.pointerId);const y0=e.clientY,s0=rowsBox.scrollTop;
+  const mv=ev=>{const m=rowsBox.scrollHeight-rowsBox.clientHeight;rowsBox.scrollTop=s0+(ev.clientY-y0)/S/(380-120)*m;};
+  th6.addEventListener('pointermove',mv);th6.addEventListener('pointerup',()=>th6.removeEventListener('pointermove',mv),{once:true});});
+tr6.addEventListener('click',e=>{if(e.target!==tr6)return;const r=tr6.getBoundingClientRect();const f=(e.clientY-r.top)/r.height;rowsBox.scrollTo({top:f*(rowsBox.scrollHeight-rowsBox.clientHeight),behavior:'smooth'});});
+
+// ---- вопросы и ответы (блок 07) ----
+const faq=document.createElement('div');faq.id='faq';
+FAQ.forEach(([q,a],i)=>{const r=document.createElement('div');r.className='row rv';r.style.setProperty('--d',(150+i*100)+'ms');
+  r.innerHTML=`<div class="qh"><div class="qt"></div><div class="ic">+</div></div><div class="an"><div><p></p></div></div>`;
+  r.querySelector('.qt').textContent=q;r.querySelector('p').textContent=a;faq.appendChild(r);});
+secEls[7].appendChild(faq);
+
+// ---- масштаб 1920 → ширина окна ----
+let S=1;
+function fit(){S=document.documentElement.clientWidth/1920;stage.style.transform=`scale(${S})`;wrap.style.height=(PAGE_H*S)+'px';}
+fit();addEventListener('resize',fit);
+function goTo(i){scrollTo({top:SECTIONS[i][0]*S,behavior:'smooth'});}
+
+// ---- появление по скроллу ----
+const reveal=s=>s.querySelectorAll('.el,.rv').forEach(x=>x.classList.add('in'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){reveal(e.target);io.unobserve(e.target);}}),{threshold:0.2});
+const plate=document.getElementById('plate');
+function arm(){
+  secEls.forEach((s,i)=>{if(i)io.observe(s);});
+  void plate.offsetWidth;
+  setTimeout(()=>{
+    plate.classList.add('go');
+    secEls[0].querySelectorAll('.el:not(#plate)').forEach(x=>x.classList.add('in'));
+    plate.classList.add('in');
+  },40);
+}
+addEventListener('load',()=>setTimeout(arm,150));
+
+// ---- лёгкий параллакс декора ----
+
+// ---- «Заново» ----
+document.getElementById('replay').onclick=()=>{
+  stopDemo();document.querySelectorAll('.in').forEach(e=>e.classList.remove('in'));plate.classList.remove('go');scrollTo(0,0);
+  setTimeout(()=>{secEls.forEach(s=>io.unobserve(s));arm();},450);
+};
+
+// ---- демо-прокрутка для записи видео ----
+let demoOn=false;
+function stopDemo(){demoOn=false;document.getElementById('demo').textContent='▶ Демо-прокрутка';}
+async function demo(){
+  if(demoOn){stopDemo();return;}
+  demoOn=true;document.getElementById('demo').textContent='■ Стоп';
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const maxY=()=>document.documentElement.scrollHeight-innerHeight;
+  const scrollToY=(to,dur)=>new Promise(res=>{const from=scrollY,t0=performance.now();
+    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    (function step(now){if(!demoOn)return res();const t=Math.min(1,(now-t0)/dur);scrollTo(0,from+(to-from)*ease(t));t<1?requestAnimationFrame(step):res();})(t0);});
+  scrollTo(0,0);await sleep(3400);
+  for(let i=1;i<SECTIONS.length&&demoOn;i++){
+    const [top,h]=SECTIONS[i];const vh=innerHeight/S;
+    await scrollToY(Math.min(top*S,maxY()),1600);await sleep(2600);
+    if(h>vh+40&&demoOn){await scrollToY(Math.min((top+h-vh)*S,maxY()),1800);await sleep(1800);}
+  }
+  stopDemo();
+}
+document.getElementById('demo').onclick=demo;
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(/^[dDвВ]$/.test(e.key))demo();});
+const q=new URLSearchParams(location.search);
+if(q.has('clean'))document.body.classList.add('clean');
+if(q.has('demo'))addEventListener('load',()=>setTimeout(demo,600));
+}
+</script>
+<div id="gate" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#F2C193;font-family:Montserrat,Arial,sans-serif">
+  <form id="gateForm" style="display:flex;flex-direction:column;gap:14px;align-items:center;background:#fff;padding:36px 40px;border-radius:24px;box-shadow:0 20px 50px rgba(101,54,36,.2)">
+    <div style="font:800 22px/1.2 Montserrat,Arial,sans-serif;color:#653624">Amelie 2027 · превью</div>
+    <input id="gatePass" type="password" placeholder="Пароль" autocomplete="off" style="font:500 18px Montserrat,Arial,sans-serif;padding:12px 16px;border:2px solid #3fa3b0;border-radius:12px;width:220px;outline:none;text-align:center">
+    <button style="font:700 16px Montserrat,Arial,sans-serif;padding:12px 28px;border:0;border-radius:999px;background:#3fa3b0;color:#fff;cursor:pointer">Открыть</button>
+    <div id="gateErr" style="color:#c0392b;font:500 14px Montserrat,Arial,sans-serif;min-height:18px"></div>
+  </form>
+</div>
+<script>
+(function(){
+  const H='03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+  const gate=document.getElementById('gate');
+  const open=()=>{gate.remove();document.documentElement.style.overflow='';const r=document.getElementById('replay');if(r)setTimeout(()=>r.click(),50);};
+  if(sessionStorage.getItem('amelieOk')===H){gate.remove();return;}
+  document.documentElement.style.overflow='hidden';
+  document.getElementById('gateForm').addEventListener('submit',async e=>{e.preventDefault();
+    const v=document.getElementById('gatePass').value;
+    const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+    const hex=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(hex===H){sessionStorage.setItem('amelieOk',H);open();}else{document.getElementById('gateErr').textContent='Неверный пароль';}});
+  document.getElementById('gatePass').focus();
+})();
+</script>
+</body>
+</html>
