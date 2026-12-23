@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amelie 2027 · анимация лендинга (desktop)</title>
 <meta name="claude:search" content="Анимированный интерактивный макет промо-лендинга десертов Amelie для десктопа. Плашка первого экрана уезжает вверх, блоки появляются при прокрутке, фрукты вылетают и парят, кнопки и подарки реагируют на наведение, карусель товаров листается, вопросы раскрываются. Есть кнопки «Заново» и «Демо-прокрутка» для записи видео. Персиково-бирюзовая гамма.">
@@ -29,13 +29,15 @@
   .a-grow{opacity:0;transform:scaleY(0);transform-origin:50% 0}
   .a-gift{opacity:0;transform:translateY(90px) scale(.85);transition-timing-function:ease,cubic-bezier(.34,1.45,.64,1)}
   .a-prize{opacity:0;transform:scale(.7) rotate(-6deg);transition-duration:1s,1.4s;transition-timing-function:ease,cubic-bezier(.34,1.35,.64,1)}
-  .a-shade{opacity:0;transition-duration:1.5s,0s;transition-timing-function:ease-in}
+  .a-shade{mix-blend-mode:multiply;opacity:0;transition-duration:1.5s,0s;transition-timing-function:ease-in}
   .a-rise{opacity:0;transform:translateY(140px);transition-duration:1s,1.4s}
   .a-float{opacity:0;transform:scale(.4) rotate(-25deg);transition-timing-function:ease,cubic-bezier(.34,1.56,.64,1)}
   .a-burst{opacity:0;transform:translate(var(--bx),var(--by)) scale(.15) rotate(-60deg);transition-duration:.5s,1.5s;transition-timing-function:ease,cubic-bezier(.16,1,.3,1)}
   .a-twinkle{opacity:0;transform:scale(0)}
   .a-glow{opacity:0;transform:scale(.6);transition-duration:1.6s,1.8s}
-  .a-pattern{opacity:0;transform:scale(1.08) rotate(-3deg);transition-duration:1.6s,2s}
+  .a-static{opacity:1}
+  .a-pattern{opacity:0;overflow:hidden;transition-duration:1.6s,0s}
+  .a-pattern img{width:2080px;height:1116px;margin:-80px 0 0 -80px}
   .a-btn{opacity:0;transform:translateY(40px)}
   .el.in,.rv.in{opacity:1;transform:none}
 
@@ -53,8 +55,8 @@
   @keyframes sway{from{transform:rotate(-1.5deg) scale(1)}to{transform:rotate(1.5deg) scale(1.03)}}
 
   /* ---------- плашка первого экрана ---------- */
-  #plate{transform:translateY(447px);transition:none}
-  #plate::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:1300px;background:#EEB282 url(img/el/plate_fill.jpg) 0 100%/1920px 1000px repeat-y}
+  #plate{transform:translateY(650px);transition:none}
+  #plate::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:1300px;background:#EEB282 url(img/el/plate_fill.jpg) 0 100%/1920px 922px repeat-y}
   #plate.go{transform:none;transition:transform .75s cubic-bezier(.7,0,.2,1) .25s}
 
   /* ---------- наведение: кнопки ---------- */
@@ -68,41 +70,46 @@
   .gift:hover img{filter:drop-shadow(0 22px 18px rgba(101,54,36,.32))}
 
   /* ---------- карусель ---------- */
-  #car{position:absolute;left:250px;top:381px;width:1438px;height:520px;overflow:hidden}
-  #track{position:absolute;left:8px;top:12px;display:flex;gap:28px;will-change:transform}
-  .card{position:relative;flex:none;width:330px;height:456px;box-sizing:border-box;border:3px solid #fff;border-radius:28px;background:rgba(63,163,176,0);box-shadow:0 4px 10px rgba(101,54,36,.10);cursor:pointer;transition:background-color .35s ease,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
-  .card img{position:absolute;left:17px;top:16px;width:290px;height:301px;border-radius:8px}
-  .card b{position:absolute;left:24px;top:365px;width:282px;font:800 22px/28px Montserrat,Arial,sans-serif;color:#653624;transition:color .35s}
-  .card i{position:absolute;left:24px;top:409px;font:500 18px/22px Montserrat,Arial,sans-serif;font-style:normal;color:#653624;transition:color .35s}
-  .card:hover{background:#3fa3b0;transform:translateY(-6px);box-shadow:0 16px 24px rgba(31,90,98,.28)}
+  #car{position:absolute;left:239px;top:381px;width:1432px;height:520px;overflow:hidden}
+  #track{position:absolute;left:10px;top:12px;display:flex;gap:28px;will-change:transform}
+  .card{position:relative;flex:none;width:330px;height:456px;box-sizing:border-box;border-radius:28px;background:#3fa3b0;box-shadow:0 1px 10px rgba(101,54,36,.22);cursor:pointer;transition:background-color .35s ease,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+  .card img{position:absolute;left:20px;top:19px;width:290px;height:301px;border-radius:10px}
+  .card.hi img{top:14px}
+  .card b{position:absolute;left:24px;top:365px;width:282px;font:800 22px/28px Montserrat,Arial,sans-serif;color:#fff;transition:color .35s}
+  .card i{position:absolute;left:24px;top:409px;font:500 18px/22px Montserrat,Arial,sans-serif;font-style:normal;color:rgba(255,255,255,.7);transition:color .35s}
+  .card:hover{background:#328d9a;transform:translateY(-6px);box-shadow:0 16px 24px rgba(31,90,98,.28)}
   .card:hover b,.card:hover i{color:#fff}
   .arr{position:absolute;width:72px;height:72px;box-sizing:border-box;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 28px/1 Montserrat,Arial,sans-serif;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s}
   .arr:hover{transform:translateY(-4px);box-shadow:0 10px 16px rgba(80,38,20,.25);background:rgba(255,255,255,.18)}
 
   /* ---------- победители ---------- */
-  .tab{position:absolute;height:55px;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s}
-  .tab img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s}
+  .tab{position:absolute;height:54px;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s}
+  .tab img{position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:57px;transition:opacity .3s}
   .tab .on{opacity:0}.tab.act .on{opacity:1}.tab.act .off{opacity:0}
   .tab:hover{transform:translateY(-4px);filter:drop-shadow(0 10px 10px rgba(30,70,80,.3))}
   #rows{position:absolute;left:158px;top:595px;width:1560px;height:380px;overflow-y:auto;scrollbar-width:none}
   #rows::-webkit-scrollbar{display:none}
-  #rows img{display:block;width:1560px}
-  #track6{position:absolute;left:1742px;top:595px;width:12px;height:380px;border-radius:6px;background:#f7cfa8}
-  #thumb6{position:absolute;left:0;top:0;width:12px;height:120px;border-radius:6px;background:#653624;cursor:grab}
+  #rows img{display:block;width:1562px;margin:-1px 0 0 -1px}
+  #track6{position:absolute;left:1742px;top:595px;width:12px;height:380px;border-radius:6px;background:#fff}
+  #thumb6{position:absolute;left:0;top:0;width:12px;height:120px;border-radius:6px;background:#f0be8d;cursor:grab}
 
   /* ---------- вопросы и ответы ---------- */
   #faq{position:absolute;left:160px;top:268px;width:1600px}
-  .row{position:relative;padding:44px 62px;border-bottom:2px solid #653624;border-radius:12px;color:#653624;cursor:pointer;transition:background-color .35s ease,color .35s ease,border-color .35s,opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:0s,0s,0s,var(--d,0ms),var(--d,0ms)}
+  .row{position:relative;padding:44px 62px 47px;border-radius:18px;color:#653624;cursor:pointer;transition:background-color .35s ease,color .35s ease,border-color .35s,opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:0s,0s,0s,var(--d,0ms),var(--d,0ms)}
   .row .qh{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}
   .row .qt{font:700 40px/46px Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:-1px;max-width:1392px}
   .row .ic{flex:none;width:84px;height:84px;box-sizing:border-box;border:3px solid currentColor;border-radius:50%;display:grid;place-items:center;font:800 36px/1 Montserrat,Arial,sans-serif;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
   .row .an{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
   .row .an>div{overflow:hidden}
   .row .an p{margin:24px 0 0;width:1200px;font:700 24px/36px Montserrat,Arial,sans-serif;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .4s}
-  .row:hover{background:#3fa3b0;color:#fff;border-bottom-color:transparent}
-  .row:hover .ic{transform:rotate(45deg)}
-  .row:hover .an{grid-template-rows:1fr}
-  .row:hover .an p{opacity:1;transform:none;transition-delay:.1s}
+  .row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#653624;transition:opacity .25s}
+  .row:last-child{padding-bottom:44px}
+  .row:first-child{padding:48px 62px}
+  .row:first-child::after,.row:last-child::after,.row:hover::after,.row.open::after{opacity:0}
+  .row:hover,.row.open{background:#3fa3b0;color:#fff;border-bottom-color:transparent}
+  .row:hover .ic,.row.open .ic{transform:rotate(45deg)}
+  .row:hover .an,.row.open .an{grid-template-rows:1fr}
+  .row:hover .an p,.row.open .an p{opacity:1;transform:none;transition-delay:.1s}
 
   /* ---------- панель управления ---------- */
   #ui{position:fixed;right:20px;bottom:20px;z-index:10;display:flex;gap:8px;font:600 14px/1 Montserrat,Arial,sans-serif}
@@ -125,116 +132,103 @@
 </div>
 <script>
 {
-// Макет «Амели 2027 · Desktop · Премиум» (Figma 282:1832), 1920×9767. Секции: [верх, высота]
-const SECTIONS=[[0,1080],[1080,976],[2056,1080],[3136,1080],[4216,1080],[5296,1159],[6455,1080],[7535,1606],[9141,548]];
-const PAGE_H=9689;
+// Макет «Амели 2027 · Desktop · Премиум» (Figma 341:1632), 1920×8609. Секции: [верх, высота]
+const SECTIONS=[[0,1080],[1080,956],[2036,1080],[3116,1080],[4196,1159],[5355,1080],[6435,1606],[8041,568]];
+const PAGE_H=8609;
 // ключ, анимация, x, y, w, h (по странице), порядок слоя в Figma
-const ELS=`282:1835,plate,0,0,1920,633,3
-282:1838,drop,160,41,176,46,6
-282:1840,menu,458,58,128,14,8
-282:1841,menu,635,58,56,16,9
-282:1842,menu,740,58,121,16,10
-282:1843,menu,909,58,158,16,11
-282:1844,menu,1116,57,104,15,12
-282:1845,menu,1269,58,155,16,13
-282:1846,dropbtn,1547,32,214,64,14
-282:1879,left,469,159,188,33,47
-282:1882,pop,622,168,586,208,50
-282:1888,right,1009,346,368,30,56
-282:1889,up,724,431,472,59,57
-282:1896,up,544,1286,835,130,64
-282:1898,up,160,1484,457,360,66
-311:729,up,456,1591,197,283,67
-282:1899,grow,672,1484,4,304,73
-282:1900,up,731,1484,458,304,74
-282:1901,grow,1244,1484,4,304,81
-282:1902,up,1303,1484,457,304,82
-282:1906,up,663,2201,597,120,92
-282:1914,gift,142,2685,338,323,100
-282:1918,gift,1387,2690,311,331,104
-282:1919,gift,952,2688,338,323,105
-282:1920,up,160,2584,311,102,106
-282:1921,up,160,2442,318,109,107
-282:1923,up,552,2452,269,88,109
-282:1924,up,973,2452,269,88,110
-282:1925,up,1394,2452,269,88,111
-282:1926,up,547,2584,310,102,112
-282:1927,up,968,2584,310,102,113
-282:1928,up,1389,2584,310,102,114
-282:1929,grow,494,2445,4,594,115
-282:1930,grow,914,2445,4,594,116
-282:1931,grow,1335,2445,4,594,117
-282:1932,float,344,2944,180,187,118
-282:1933,float,713,2934,234,216,119
-282:1934,float,1159,2937,215,223,120
-282:1935,float,1560,2949,203,183,121
-282:1936,float,1560,3012,118,119,122
-282:1937,gift,571,2685,259,371,123
-282:2284,glow,847,3217,873,873,470
-282:2292,left,240,3757,440,95,478
-282:2296,left,243,3356,423,45,482
-282:2297,left,244,3527,600,185,483
-282:2298,prize,767,3238,1081,944,484
-282:2299,twinkle,1622,3303,65,65,485
-282:2302,twinkle,707,3772,83,82,488
-282:2305,twinkle,688,3852,40,40,491
-282:2311,burst,1762,4686,144,144,529
-282:2313,burst,258,4456,105,105,513
-282:2314,pattern,0,4216,1920,1080,497
-282:2330,burst,-135,4207,446,445,514
-282:2331,burst,1417,4258,226,234,515
-282:2332,burst,1681,4250,397,338,516
-282:2333,burst,1510,4432,145,145,517
-282:2334,burst,1860,4606,63,63,518
-282:2335,burst,276,4342,171,185,519
-282:2336,pop,831,4349,258,92,520
-282:2342,up,539,4465,838,193,526
-282:2343,burst,233,4285,87,75,527
-282:2345,burst,88,4796,144,153,532
-shadow4,shade,0,5006,1920,220,548
-282:2362,rise,174,4602,1617,614,549
-282:2363,burst,46,4613,203,172,530
-282:2370,up,361,5443,1198,210,556
-282:2371,btn,725,6208,461,82,557
-282:2458,float,1576,5332,292,281,680
-282:2459,float,1754,5529,147,144,681
-282:2460,float,76,6217,180,178,682
-282:2461,float,-1,6093,138,119,683
-282:2464,up,720,6599,480,56,686
-282:2469,btn,1487,6779,275,81,691
-282:2571,up,592,7679,736,47,785
-282:2582,float,1783,7595,181,186,821
-282:2583,float,-34,8130,205,183,822
-282:2584,float,1783,8742,194,162,823
-282:2587,up,153,9227,198,71,826
-282:2596,up,159,9331,604,210,835
-282:2598,btn,1542,9238,218,69,837
-282:2599,btn,1542,9316,218,68,838
-282:2600,btn,1542,9393,218,69,839
-282:2601,btn,1542,9471,218,69,840
-282:2602,up,817,9237,302,46,841
-282:2603,btn,815,9302,77,77,842
-282:2606,btn,907,9302,78,77,845
-282:2609,btn,1000,9302,77,77,848
-282:2612,btn,1092,9302,78,77,851
-282:2620,up,1197,9208,318,332,859
-282:2631,btn,822,9448,347,78,870`;
+const ELS=`341:1637,plate,0,0,1920,430,0
+341:1640,drop,159,40,178,48,1
+341:1642,menu,777,57,132,16,2
+341:1643,menu,956,57,58,18,3
+341:1644,menu,1062,57,125,18,4
+341:1645,menu,1232,57,163,18,5
+341:1646,menu,1442,56,108,17,6
+341:1647,menu,1597,57,160,18,7
+341:1681,left,547,149,157,29,8
+341:1684,pop,674,156,484,174,9
+341:1690,right,992,303,306,27,10
+341:1691,up,723,382,474,33,11
+341:3700,btn,780,854,360,83,12
+341:1698,up,543,1285,837,132,13
+341:1700,up,159,1483,522,306,14
+341:1701,grow,671,1483,6,330,15
+341:1702,up,730,1483,523,330,16
+341:1703,grow,1243,1483,6,330,17
+341:1704,up,1302,1483,523,222,18
+341:1705,up,480,1583,170,239,19
+346:3853,up,1036,1580,175,233,20
+346:3852,up,995,1686,120,148,21
+349:927,pop,1584,1625,186,194,22
+341:1713,up,524,2165,872,58,23
+341:3734,glow,1215,2306,601,596,24
+341:3749,glow,112,2296,595,601,25
+346:3873,gift,127,2354,530,525,26
+341:3747,glow,652,2312,616,580,27
+346:3871,gift,704,2295,552,564,28
+343:646,gift,1344,2349,346,484,29
+346:3857,float,1584,2079,277,267,30
+346:3858,float,1751,2265,141,138,31
+346:3859,float,28,2906,157,155,32
+346:3860,float,-1,2826,118,103,33
+341:1729,up,235,2903,349,103,34
+341:1731,up,1315,2895,460,95,35
+341:1730,up,814,2919,285,41,36
+346:3874,grow,681,2870,6,136,37
+346:3875,grow,1253,2870,6,136,38
+pattern,pattern,0,3116,1920,956,38.5
+ell,static,0,3116,1920,956,38.6
+341:2134,burst,283,3256,107,107,39
+341:2136,burst,1515,3151,180,185,40
+341:2138,burst,1566,3302,128,128,41
+341:2139,burst,1859,3494,78,78,42
+341:2140,burst,302,3162,157,170,43
+341:2141,pop,830,3213,260,94,44
+341:2147,up,360,3319,1201,112,45
+341:2148,burst,176,3154,89,76,46
+341:3721,up,157,3436,1606,117,47
+341:2137,burst,1664,3163,398,340,48
+341:2135,burst,-136,3105,448,448,49
+341:2150,burst,1725,3646,151,150,50
+341:2151,burst,45,3512,205,174,51
+341:2153,burst,87,3695,146,155,52
+341:2169,shade,-59,3995,2064,189,53
+341:2170,rise,173,3572,1619,563,54
+341:2177,up,360,4342,1200,212,55
+341:2178,btn,724,5107,463,84,56
+341:2271,up,719,5498,482,58,62
+341:2276,btn,1486,5678,278,83,63
+341:2366,up,591,6578,738,49,67
+341:2382,up,152,8126,200,73,68
+341:2391,up,158,8230,606,212,69
+341:2393,btn,1541,8137,220,71,70
+341:2394,btn,1541,8215,220,70,71
+341:2395,btn,1541,8292,220,71,72
+341:2396,btn,1541,8370,220,71,73
+341:2397,up,816,8136,304,48,74
+341:2398,btn,814,8201,79,79,75
+341:2401,btn,906,8201,80,79,76
+341:2404,btn,999,8201,79,79,77
+341:2407,btn,1091,8201,80,79,78
+341:2415,up,1196,8107,320,334,79
+341:2426,btn,821,8347,349,80,80`;
 // клик по пунктам меню — переход к блоку
-const LINKS={'282:1840':1,'282:1841':2,'282:1842':4,'282:1843':5,'282:1844':6,'282:1845':7,'282:1846':1};
+const LINKS={'341:1642':1,'341:1643':2,'341:1644':3,'341:1645':4,'341:1646':5,'341:1647':6,'341:3700':1};
 const FAQ=[
  ['Как участвовать в акции?','Зарегистрируйся в мобильном приложении «Дикси: Клуб Друзей и Доставка», в разделе «Купоны» активируй купон по акции «Амели» и соверши покупку не менее одного товара AMELIE с Картой Клуба.'],
- ['Как определяются победители и как узнать о выигрыше?','Ответ появится, когда заказчик пришлёт текст.'],
+ ['Как определяются победители и как узнать о выигрыше?','Ответ появится, когда заказчик пришлёт текст.'],
  ['Какие товары участвуют в акции?','Ответ появится, когда заказчик пришлёт текст.'],
  ['Сколько раз можно участвовать в розыгрыше?','Ответ появится, когда заказчик пришлёт текст.'],
  ['Как получить приз?','Ответ появится, когда заказчик пришлёт текст.'],
  ['Куда обращаться с вопросами по акции?','Ответ появится, когда заказчик пришлёт текст.']
 ];
-const CARDS=['card_2441','card_2442','card_2452','card_2453','card_2454'];
+const CARDS=['card_2248','card_2249','card_2259','card_2260','card_2261'];
 
 const stage=document.getElementById('stage'),wrap=document.getElementById('wrap');
 const secEls=SECTIONS.map(([top,h],i)=>{
-  const s=document.createElement('section');s.className='sec';s.style.top=top+'px';s.style.height=h+'px';
-  const bg=new Image();bg.className='bg';bg.src=`img/bg${i}.jpg`;bg.alt='';s.appendChild(bg);
+  const s=document.createElement('section');s.className='sec';s.style.top=top+'px';const last=i===SECTIONS.length-1;s.style.height=(h+(last?0:4))+"px";
+  // нахлёст 4px на следующий блок, чтобы при масштабировании не было светлой линии на стыке
+  if(!last)s.style.background=`url(img/bg${i}.jpg) 0 100%/1920px ${h}px no-repeat`;
+  const bg=new Image();bg.className='bg';bg.src=`img/bg${i}.jpg`;bg.style.height=h+"px";bg.alt='';s.appendChild(bg);
   stage.appendChild(s);return s;
 });
 const secOf=y=>SECTIONS.findIndex(([t,h])=>y>=t&&y<t+h);
@@ -246,9 +240,9 @@ rows.forEach(r=>{
   const el=document.createElement('div');el.className='el a-'+r.a;
   el.style.cssText=`left:${r.x}px;top:${top}px;width:${r.w}px;height:${r.h}px`;
   let d=rank[si]++*80; if(si===0&&r.a!=='plate'){d=d*0.55+720;el.style.transitionDuration='.55s,.7s';} if(r.a==='float'||r.a==='burst')d=200+(fi%6)*110; d=Math.min(d,1600);
-  // еженедельные призы: колонка за колонкой — название, описание, подарок и вкусность вместе
-  if(si===2&&top>350&&r.a!=='grow'){const cx=r.x+r.w/2,col=cx<494?0:cx<914?1:cx<1335?2:3;
-    const role=r.a==='gift'?260:r.a==='float'?380:(top>500?120:0);d=200+col*380+role;}
+  // еженедельные призы: колонка за колонкой — сияние и подарок, затем подпись
+  if(si===2&&(r.a==='gift'||r.a==='glow'||(r.a==='up'&&top>700))){const cx=r.x+r.w/2,col=cx<683?0:cx<1254?1:2;
+    d=200+col*420+(r.a==='up'?260:0);}
   el.style.setProperty('--d',d+'ms');
   if(r.a==='float'||r.a==='burst'){fi++;el.style.setProperty('--t',(4+(fi%5)*0.7)+'s');el.style.setProperty('--r',((fi%2?1:-1)*(3+fi%4))+'deg');el.dataset.speed=((fi%3)+1)*0.06*(fi%2?1:-1);}
   if(r.a==='burst'){el.style.setProperty('--bx',(960-(r.x+r.w/2))+'px');el.style.setProperty('--by',(SECTIONS[si][1]/2-(top+r.h/2))+'px');}
@@ -258,18 +252,18 @@ rows.forEach(r=>{
   if(r.a==='plate')el.id='plate';
   if(r.k in LINKS)el.addEventListener('click',()=>goTo(LINKS[r.k]));
   const px=document.createElement('div');px.className='px';
-  const img=new Image();img.src=r.a==='shade'?'img/el/shadow4.jpg':`img/el/${r.k.replace(':','_')}.png`;img.alt='';img.draggable=false;
+  const img=new Image();img.src=r.a==='plate'?'img/el/plate.jpg':`img/el/${r.k.replace(':','_')}.png`;img.alt='';img.draggable=false;
   px.appendChild(img);el.appendChild(px);secEls[si].appendChild(el);els.push(el);
 });
 
 // ---- карусель товаров (блок 05) ----
-const s5=secEls[5];
+const s5=secEls[4];
 const car=document.createElement('div');car.id='car';car.className='rv';car.style.setProperty('--d','200ms');
 const track=document.createElement('div');track.id='track';car.appendChild(track);
-CARDS.forEach(k=>{const c=document.createElement('div');c.className='card';
-  c.innerHTML=`<img src="img/el/${k}.png" alt=""><b>Вафли Amelie с какао</b><i>120 г</i>`;track.appendChild(c);});
+CARDS.forEach(k=>{const c=document.createElement('div');c.className='card'+(k==='card_2249'?' hi':'');
+  c.innerHTML=`<img src="img/el/${k}.jpg" alt=""><b>Вафли Amelie с какао</b><i>120 г</i>`;track.appendChild(c);});
 s5.appendChild(car);
-const arrows=[['←',154],['→',1712]].map(([t,x],i)=>{const a=document.createElement('div');a.className='arr rv';a.textContent=t;
+const arrows=[['←',159],['→',1689]].map(([t,x],i)=>{const a=document.createElement('div');a.className='arr rv';a.innerHTML=`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="4" style="transform:scaleX(${i?1:-1})"><path d="M2 11h16M11.5 4l7 7-7 7"/></svg>`;a.setAttribute('role','button');a.setAttribute('aria-label',i?'Следующие товары':'Предыдущие товары');
   a.style.cssText=`left:${x}px;top:602px;--d:${350+i*100}ms`;s5.appendChild(a);return a;});
 const STEP=358;let busy=false;
 function slide(dir){
@@ -286,7 +280,7 @@ arrows.forEach((a,i)=>{const dir=i?1:-1;let t=null;
   a.addEventListener('click',()=>slide(dir));});
 
 // ---- победители (блок 06): вкладки и прокрутка таблицы ----
-const s6=secEls[6];
+const s6=secEls[5];
 const TABS=[[158,389],[563,388],[967,389],[1372,389]];
 const tabs=TABS.map(([x,w],i)=>{const t=document.createElement('div');t.className='tab rv'+(i?'':' act');
   t.style.cssText=`left:${x}px;top:493px;width:${w}px;--d:${300+i*80}ms`;
@@ -305,10 +299,10 @@ tr6.addEventListener('click',e=>{if(e.target!==tr6)return;const r=tr6.getBoundin
 
 // ---- вопросы и ответы (блок 07) ----
 const faq=document.createElement('div');faq.id='faq';
-FAQ.forEach(([q,a],i)=>{const r=document.createElement('div');r.className='row rv';r.style.setProperty('--d',(150+i*100)+'ms');
+FAQ.forEach(([q,a],i)=>{const r=document.createElement('div');r.className='row rv'+(i?'':' open');r.style.setProperty('--d',(150+i*100)+'ms');
   r.innerHTML=`<div class="qh"><div class="qt"></div><div class="ic">+</div></div><div class="an"><div><p></p></div></div>`;
-  r.querySelector('.qt').textContent=q;r.querySelector('p').textContent=a;faq.appendChild(r);});
-secEls[7].appendChild(faq);
+  r.querySelector('.qt').textContent=q;r.querySelector('p').textContent=a;if(!i)r.addEventListener('click',()=>r.classList.toggle('open'));faq.appendChild(r);});
+secEls[6].appendChild(faq);
 
 // ---- масштаб 1920 → ширина окна ----
 let S=1;
